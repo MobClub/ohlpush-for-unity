@@ -1,9 +1,0 @@
-<component name="libraryTable">
-  <library name="MobPushU3D">
-    <CLASSES>
-      <root url="jar://$PROJECT_DIR$/Assets/Plugins/Android/MobPushU3D.jar!/" />
-    </CLASSES>
-    <JAVADOC />
-    <SOURCES />
-  </library>
-</component>
