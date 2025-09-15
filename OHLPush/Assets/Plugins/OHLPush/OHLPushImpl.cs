@@ -1,0 +1,138 @@
+using System;
+using System.Collections;
+
+namespace com.ohaola.sdk.unity3d
+{
+	public abstract class OHLPushImpl
+	{
+		/// <summary>
+		/// Init the PushSDK.
+		/// <summary>
+		public abstract void initPushSDK(string appKey, string appSecret);
+
+		/// <summary>
+		/// Add Push Receiver.
+		/// <summary>
+		public abstract void addPushReceiver();
+
+		/// <summary>
+		/// Stop Push.
+		/// <summary>
+		public abstract void stopPush();
+
+		/// <summary>
+		/// restart Push.
+		/// <summary>
+		public abstract void restartPush();
+
+		/// <summary>
+		/// isPushStop.
+		/// <summary>
+		public abstract void isPushStopped();
+
+		/// <summary>
+		/// Set whether the app hides notifications when it runs in the foreground
+		/// <summary>
+		public abstract void setAppForegroundHiddenNotification(bool hidden);
+
+		/// <summary>
+		/// Set whether the app user agree mobtech privacy Protocol.
+		/// <summary>
+		public abstract void updatePrivacyPermissionStatus(bool agree);
+
+		/// <summary>
+		/// getRegistrationId.
+		/// <summary>
+		public abstract void getRegistrationId();
+
+		/// <summary>
+		/// add Tags.
+		/// <summary>
+		public abstract void addTags(string[] tags);
+
+		/// <summary>
+		/// Get Tags.
+		/// <summary>
+		public abstract void getTags();
+
+		/// <summary>
+		/// delete tags.
+		/// <summary>
+		public abstract void deleteTags(string[] tags);
+
+		/// <summary>
+		/// Determine weather the APP-Client of platform is valid.
+		/// <summary>
+		public abstract void cleanAllTags();
+
+		/// <summary>
+		/// add Alias.
+		/// <summary>
+		public abstract void addAlias(string alias);
+
+		/// <summary>
+		/// get Alias.
+		/// <summary>
+		public abstract void getAlias();
+
+		/// <summary>
+		/// Determine weather the APP-Client of platform is valid.
+		/// <summary>
+		public abstract void cleanAllAlias();
+
+		/// <summary>
+		/// Init the PushSDK.
+		/// <summary>
+		public abstract void setMobPushLocalNotification(LocalNotifyStyle style);
+
+		/// <summary>
+		/// CustomNotification.
+		/// <summary>
+		public abstract void setCustomNotification(CustomNotifyStyle style);
+
+		/// <summary>
+		/// bind phone num.
+		/// <summary>
+		public abstract void bindPhoneNum(string phoneNum);
+
+		public abstract void req(int type, string content, int space, string extras);
+
+		/// <summary>
+		/// 删除通知中心的通知.
+		/// <summary>
+		public abstract void deleteLocalNotification(string[] ids);
+
+#if UNITY_ANDROID
+		/// <summary>
+		/// Open the launch activity after click notification（Android Only）
+		/// <summary>
+		public abstract void setClickNotificationToLaunchPage(bool isOpen);
+
+		/// <summary>
+		/// set notification icon（Android Only）
+		/// <summary>
+		public abstract void setNotifyIcon(string resIcon);
+
+		/// <summary>
+		/// Set whether show badge（Android Only）.
+		/// <summary>
+		public abstract void setShowBadge(bool show);
+
+	
+		public abstract void setDeviceToken(string channel,string token);
+
+		public abstract void getDeviceToken();
+
+		public abstract void checkTcpStatus();
+
+		public abstract void startNotificationMonitor();
+
+		public abstract void stopNotificationMonitor();
+
+		public abstract void isNotificationEnabled();
+
+		public abstract void setUserLanguage(string language);
+
+#endif
+	}
+}
