@@ -1,0 +1,6 @@
+framework module OHLPushServiceExtension {
+    umbrella header "OHLPushServiceExtension.h"
+    
+    export *
+    module * { export * }
+}

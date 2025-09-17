@@ -102,6 +102,29 @@ namespace com.ohaola.sdk.unity3d
 		/// <summary>
 		public abstract void deleteLocalNotification(string[] ids);
 
+#if UNITY_IPHONE || UNITY_IOS
+		/// <summary>
+		/// get mobtech privacy policy content(url/rich content)
+		/// type 协议类型 (1= url类型, 2= 富文本类型)
+		/// </summary>
+		public abstract void getPrivacyPolicy (string type, string language); 
+		
+		/// <summary>
+		/// set APNs 环境（ios only）
+		/// <summary>
+		public abstract void setAPNsForProduction(bool isPro);
+
+		/// <summary>
+		/// 设置角标（ios only）.
+		/// <summary>
+		public abstract void setBadge(int badge);
+
+		/// <summary>
+		/// 清除角标（ios only）
+		/// <summary>
+		public abstract void clearBadge();
+#endif
+
 #if UNITY_ANDROID
 		/// <summary>
 		/// Open the launch activity after click notification（Android Only）
@@ -117,7 +140,6 @@ namespace com.ohaola.sdk.unity3d
 		/// Set whether show badge（Android Only）.
 		/// <summary>
 		public abstract void setShowBadge(bool show);
-
 	
 		public abstract void setDeviceToken(string channel,string token);
 
@@ -130,9 +152,7 @@ namespace com.ohaola.sdk.unity3d
 		public abstract void stopNotificationMonitor();
 
 		public abstract void isNotificationEnabled();
-
-		public abstract void setUserLanguage(string language);
-
 #endif
+		public abstract void setUserLanguage(string language);
 	}
 }

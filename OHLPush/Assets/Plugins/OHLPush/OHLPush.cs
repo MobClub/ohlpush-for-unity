@@ -49,6 +49,8 @@ namespace com.ohaola.sdk.unity3d
 		{
 #if UNITY_ANDROID
 				ohlPushImpl = new AndroidImpl(gameObject);
+#else
+				ohlPushImpl = new iOSOHLPushImpl(gameObject);
 #endif
 
 			ohlPushImpl.addPushReceiver();
