@@ -16,7 +16,6 @@ FlySDK {
 
             HUAWEI {
                 appId "115016075"
-                version "6.13.0.300"
             }
 
             MEIZU {
