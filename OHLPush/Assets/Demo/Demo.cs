@@ -23,6 +23,16 @@ public class Demo : MonoBehaviour
 		ohlPush.onGetDeviceToken = OnGetDeviceTokenHandler;
 		ohlPush.onCheckTcpStatus = OnCheckTcpStatusHandler;
 		ohlPush.onIsNotificationEnabled = OnIsNotificationEnabledHandler;
+
+				// IPHONE 要想收到 APNs 和本地通知，必须先要 setCustom (only ios)
+		#if UNITY_IPHONE
+
+		ohlPush.setAPNsForProduction(true);
+
+		CustomNotifyStyle style = new CustomNotifyStyle ();
+		style.setType(CustomNotifyStyle.TYPE_BADGE | CustomNotifyStyle.TYPE_SOUND | CustomNotifyStyle.TYPE_ALERT);
+		ohlPush.setCustomNotification(style);
+		#endif
 	}
 
 	// Update is called once per frame
