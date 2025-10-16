@@ -504,7 +504,7 @@ public class OHLPostProcessBuild
     //在info.plist中添加 MOBAppkey MOBAppSecret
     private static void AddAPPKey(PlistElementDict plistElements)
     {
-        var files = System.IO.Directory.GetFiles(Application.dataPath, "MOB.keypds", System.IO.SearchOption.AllDirectories);
+        var files = System.IO.Directory.GetFiles(Application.dataPath, "OHL.keypds", System.IO.SearchOption.AllDirectories);
         string filePath = files[0];
         FileInfo projectFileInfo = new FileInfo(filePath);
         if (projectFileInfo.Exists)
@@ -521,7 +521,7 @@ public class OHLPostProcessBuild
         }
         else
         {
-            Debug.LogWarning("MOB.keypds no find");
+            Debug.LogWarning("OHL.keypds no find");
         }
     }
 
