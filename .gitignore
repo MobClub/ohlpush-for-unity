@@ -1,2 +1,11 @@
 /.idea/
 /Android-Bridge/OHLPushForUnity/.idea/
+
+# Unity ignored files
+Library/
+Logs/
+UserSettings/
+
+# 其他常见忽略（可选）
+Temp/
+obj/
