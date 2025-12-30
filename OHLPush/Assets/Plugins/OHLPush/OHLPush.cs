@@ -7,7 +7,7 @@ namespace com.ohaola.sdk.unity3d
 {
 	public class OHLPush : MonoBehaviour
 	{
-		public static string version = "1.0.0";
+		public static string version = "1.0.1";
 
 		public OHLPushImpl ohlPushImpl;
 		public OnNotifyCallback onNotifyCallback;
