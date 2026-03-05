@@ -7,7 +7,7 @@ namespace com.ohaola.sdk.unity3d
 {
 	public class OHLPush : MonoBehaviour
 	{
-		public static string version = "1.0.0";
+		public static string version = "1.0.1";
 
 		public OHLPushImpl ohlPushImpl;
 		public OnNotifyCallback onNotifyCallback;
@@ -22,7 +22,6 @@ namespace com.ohaola.sdk.unity3d
 		public OnCheckTcpStatus onCheckTcpStatus;
 		public OnIsNotificationEnabled onIsNotificationEnabled;
 
-		
 
 		public delegate void OnNotifyCallback(int action, Hashtable resulte);
 
@@ -49,6 +48,8 @@ namespace com.ohaola.sdk.unity3d
 		{
 #if UNITY_ANDROID
 				ohlPushImpl = new AndroidImpl(gameObject);
+#else
+				ohlPushImpl = new iOSOHLPushImpl(gameObject);
 #endif
 
 			ohlPushImpl.addPushReceiver();
@@ -341,6 +342,24 @@ namespace com.ohaola.sdk.unity3d
 		{
 			ohlPushImpl.deleteLocalNotification(ids);
 		}
+#if UNITY_IPHONE || UNITY_IOS
+		public void getPrivacyPolicy(string type, string language) {
+			ohlPushImpl.getPrivacyPolicy(type, language);
+		}
+
+		public void setAPNsForProduction(bool isPro) {
+			ohlPushImpl.setAPNsForProduction(isPro);
+		}
+
+		public void setBadge(int badge) {
+			ohlPushImpl.setBadge(badge);
+		}
+
+		public void clearBadge() {
+			ohlPushImpl.clearBadge();
+		}
+#endif
+
 #if UNITY_ANDROID
 		public void setClickNotificationToLaunchPage(bool isOpen) {
 			ohlPushImpl.setClickNotificationToLaunchPage(isOpen);
@@ -378,12 +397,9 @@ namespace com.ohaola.sdk.unity3d
 			ohlPushImpl.isNotificationEnabled();
 		}
 
-
 		public void setUserLanguage(string language) {
 			ohlPushImpl.setUserLanguage(language);
 		}
-
-
 #endif
 
 	}

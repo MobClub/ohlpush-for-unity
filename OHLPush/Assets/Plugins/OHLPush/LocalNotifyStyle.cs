@@ -33,6 +33,19 @@ namespace com.ohaola.sdk.unity3d
 			String jsonStr = MiniJSON.jsonEncode(styleParams);
 			return jsonStr;
 		}
+#if UNITY_IPHONE || UNITY_IOS
+		public void setSubTitle(string subTitle) {
+			styleParams ["subTitle"] = subTitle;
+		}
+
+		public void setSound(long sound) {
+			styleParams ["sound"] = sound;
+		}
+
+		public void setBadge(int badge) {
+			styleParams ["badge"] = badge;
+		}
+#endif
 
 #if UNITY_ANDROID
 		public void setStyle(int style) {
@@ -55,6 +68,5 @@ namespace com.ohaola.sdk.unity3d
 			styleParams ["isLight"] = isLight;
 		}
 #endif
-
 	}
 }

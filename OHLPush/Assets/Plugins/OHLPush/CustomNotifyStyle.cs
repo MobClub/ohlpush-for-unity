@@ -7,6 +7,14 @@ namespace com.ohaola.sdk.unity3d
 {
 	public class CustomNotifyStyle {
 
+#if UNITY_IPHONE || UNITY_IOS
+		public static int TYPE_NONE = 0;
+		public static int TYPE_BADGE = 1;
+		public static int TYPE_SOUND = 2;
+		public static int TYPE_ALERT = 4;
+		public Hashtable styleParams = new Hashtable();
+#endif
+
 #if UNITY_ANDROID
 		public static int TYPE_NORMAL = 0;
 		public static int TYPE_BIG_TEXT = 1;
@@ -15,6 +23,20 @@ namespace com.ohaola.sdk.unity3d
 		public Hashtable styleParams = new Hashtable();
 #endif
 
+#if UNITY_IPHONE || UNITY_IOS
+		public void setType(int type) {
+			styleParams ["type"] = type;
+		}
+
+		public void setCategorys(string categorys) {
+			styleParams ["categorys"] = categorys;
+		}
+
+		public string getStyleParamsStr() {
+			String jsonStr = MiniJSON.jsonEncode(styleParams);
+			return jsonStr;
+		}
+#endif
 
 #if UNITY_ANDROID
 		public void setContent(string content) {
@@ -62,6 +84,5 @@ namespace com.ohaola.sdk.unity3d
 			return jsonStr;
 		}
 #endif
-
 	}
 }
