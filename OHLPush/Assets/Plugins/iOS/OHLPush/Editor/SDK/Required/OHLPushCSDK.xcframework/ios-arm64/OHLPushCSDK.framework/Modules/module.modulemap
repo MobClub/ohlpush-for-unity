@@ -1,0 +1,6 @@
+framework module OHLPushCSDK {
+    umbrella header "OHLPushCSDK.h"
+    
+    export *
+    module * { export * }
+}

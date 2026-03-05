@@ -283,10 +283,6 @@ typedef NS_ENUM(NSInteger, OHLPushNotificationRequestStatus) {
  */
 + (NSString *)sdkVersion;
 
-/// 设置区域id
-/// @param regionId 默认0（国内），1:海外
-+ (void)setRegionID:(int)regionId;
-
 /// 应用内消息进入界面监听
 /// @param pagePath 监听界面地址
 + (void)enterPageTo:(NSString *)pagePath;

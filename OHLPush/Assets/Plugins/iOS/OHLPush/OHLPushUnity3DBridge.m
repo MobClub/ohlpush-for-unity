@@ -10,10 +10,11 @@
 #import <OHLPush/OHLPush.h>
 #import <OHLPush/OHLPush+Test.h>
 #import "OHLPushUnityCallback.h"
-#import <MOBFoundation/MobSDK.h>
+#import <OHLPushCSDK/OHLPushC.h>
 #import <OHLPush/OHLPushMessage.h>
-#import <MOBFoundation/MobSDK+Privacy.h>
-#import <MOBFoundation/MOBFoundation.h>
+#import <OHLPushCSDK/OHLPushCJson.h>
+#import <OHLPushCSDK/OHLPushCDevice.h>
+#import <OHLPushCSDK/OHLPushCSDK+Privacy.h>
 #import <OHLPush/OHLPushNotificationConfiguration.h>
 
 #if defined (__cplusplus)
@@ -91,7 +92,7 @@ extern "C" {
     
     void __iosUpdatePrivacyPermissionStatus(bool agree)
     {
-        [MobSDK uploadPrivacyPermissionStatus:YES onResult:^(BOOL success) {
+        [OHLPushC agreePrivacy:YES onResult:^(BOOL success) {
             if (success)
             {
                 NSLog(@"[OHLPush_Plugin]:隐私协议许可状态上传成功");
@@ -133,7 +134,7 @@ extern "C" {
             appScrectStr = [NSString stringWithCString:appScrect encoding:NSUTF8StringEncoding];
         }
         
-        [MobSDK registerAppKey:appKeyStr appSecret:appScrectStr];
+        [OHLPushC initKey:appKeyStr secret:appScrectStr];
     }
     
     void __iosOHLPushBindPhoneNum(void *phoneNum, void *observer)
@@ -162,7 +163,7 @@ extern "C" {
             }
             
             // 转成 json 字符串
-            NSString *resultStr = [MOBFJson jsonStringFromObject:resultDict];
+            NSString *resultStr = [OHLPushCJson jsonStringFromObject:resultDict];
             
             UnitySendMessage([observerStr UTF8String], "_OHLPushBindPhoneNumCallback", [resultStr UTF8String]);
         }];
@@ -184,7 +185,7 @@ extern "C" {
             @"isStopped": @([OHLPush isPushStopped])
         };
         // 转成 json 字符串
-        NSString *resultStr = [MOBFJson jsonStringFromObject:dict];
+        NSString *resultStr = [OHLPushCJson jsonStringFromObject:dict];
         UnitySendMessage(observer, "_OHLPushIsPushStoppedCallback", [resultStr UTF8String]);
     }
     
@@ -204,7 +205,7 @@ extern "C" {
         _iosPro = iosPro == true ? YES : NO;
         [OHLPush setAPNsForProduction:_iosPro];
         
-        NSLog(@"[OHLPush_Plugin]: %@", [MobSDK version]);
+        NSLog(@"[OHLPush_Plugin]: %@", [OHLPushC version]);
     }
     
     void __iosOHLAddPushReceiver(void *observer)
@@ -263,7 +264,7 @@ extern "C" {
                 [resultDict setObject:@(0) forKey:@"errorCode"];
             }
             // 转成 json 字符串
-            NSString *resultStr = [MOBFJson jsonStringFromObject:resultDict];
+            NSString *resultStr = [OHLPushCJson jsonStringFromObject:resultDict];
             UnitySendMessage([observerStr UTF8String], "_OHLPushCallback", [resultStr UTF8String]);
         }];
     }
@@ -299,7 +300,7 @@ extern "C" {
                 [resultDict setObject:@(0) forKey:@"errorCode"];
             }
             // 转成 json 字符串
-            NSString *resultStr = [MOBFJson jsonStringFromObject:resultDict];
+            NSString *resultStr = [OHLPushCJson jsonStringFromObject:resultDict];
             UnitySendMessage([observerStr UTF8String], "_OHLPushCallback", [resultStr UTF8String]);
             
         }];
@@ -337,7 +338,7 @@ extern "C" {
                 [resultDict setObject:@(0) forKey:@"errorCode"];
             }
             // 转成 json 字符串
-            NSString *resultStr = [MOBFJson jsonStringFromObject:resultDict];
+            NSString *resultStr = [OHLPushCJson jsonStringFromObject:resultDict];
             UnitySendMessage([observerStr UTF8String], "_OHLPushCallback", [resultStr UTF8String]);
             
         }];
@@ -367,7 +368,7 @@ extern "C" {
                 [resultDict setObject:@(0) forKey:@"errorCode"];
             }
             // 转成 json 字符串
-            NSString *resultStr = [MOBFJson jsonStringFromObject:resultDict];
+            NSString *resultStr = [OHLPushCJson jsonStringFromObject:resultDict];
             UnitySendMessage([observerStr UTF8String], "_OHLPushCallback", [resultStr UTF8String]);
         }];
     }
@@ -400,7 +401,7 @@ extern "C" {
                 [resultDict setObject:@(0) forKey:@"errorCode"];
             }
             // 转成 json 字符串
-            NSString *resultStr = [MOBFJson jsonStringFromObject:resultDict];
+            NSString *resultStr = [OHLPushCJson jsonStringFromObject:resultDict];
             UnitySendMessage([observerStr UTF8String], "_OHLPushCallback", [resultStr UTF8String]);
         }];
     }
@@ -431,7 +432,7 @@ extern "C" {
                 [resultDict setObject:@(0) forKey:@"errorCode"];
             }
             // 转成 json 字符串
-            NSString *resultStr = [MOBFJson jsonStringFromObject:resultDict];
+            NSString *resultStr = [OHLPushCJson jsonStringFromObject:resultDict];
             UnitySendMessage([observerStr UTF8String], "_OHLPushCallback", [resultStr UTF8String]);
         }];
     }
@@ -459,7 +460,7 @@ extern "C" {
                 [resultDict setObject:@(0) forKey:@"errorCode"];
             }
             // 转成 json 字符串
-            NSString *resultStr = [MOBFJson jsonStringFromObject:resultDict];
+            NSString *resultStr = [OHLPushCJson jsonStringFromObject:resultDict];
             UnitySendMessage([observerStr UTF8String], "_OHLPushCallback", [resultStr UTF8String]);
         }];
     }
@@ -488,7 +489,7 @@ extern "C" {
         if (extras)
         {
             NSString *theParam = [NSString stringWithCString:extras encoding:NSUTF8StringEncoding];
-            extrasDict = [MOBFJson objectFromJSONString:theParam];
+            extrasDict = [OHLPushCJson objectFromJSONString:theParam];
         }
         
         NSString *observerStr = nil;
@@ -519,7 +520,7 @@ extern "C" {
                 [resultDict setObject:@(1) forKey:@"action"];
             }
             // 转成 json 字符串
-            NSString *resultStr = [MOBFJson jsonStringFromObject:resultDict];
+            NSString *resultStr = [OHLPushCJson jsonStringFromObject:resultDict];
             UnitySendMessage([observerStr UTF8String], "_OHLPushDemoCallback", [resultStr UTF8String]);
             
         }];
@@ -540,7 +541,7 @@ extern "C" {
     OHLPushNotificationConfiguration *__parseNotiConfigHashtable (void *notificationInfo)
     {
         NSString *theParamsStr = [NSString stringWithCString:notificationInfo encoding:NSUTF8StringEncoding];
-        NSDictionary *eventParams = [MOBFJson objectFromJSONString:theParamsStr];
+        NSDictionary *eventParams = [OHLPushCJson objectFromJSONString:theParamsStr];
         
         OHLPushNotificationConfiguration *config = [[OHLPushNotificationConfiguration alloc] init];
         config.types = (OHLPushAuthorizationOptions)[eventParams[@"type"] integerValue];
@@ -551,7 +552,7 @@ extern "C" {
     {
         // 数据转换
         NSString *theParamsStr = [NSString stringWithCString:messageInfo encoding:NSUTF8StringEncoding];
-        NSDictionary *eventParams = [MOBFJson objectFromJSONString:theParamsStr];
+        NSDictionary *eventParams = [OHLPushCJson objectFromJSONString:theParamsStr];
         
         OHLPushNotificationRequest *request = [[OHLPushNotificationRequest alloc] init];
         request.requestIdentifier = eventParams[@"id"];
@@ -562,7 +563,7 @@ extern "C" {
         content.body = eventParams[@"content"];
         content.subTitle = eventParams[@"subTitle"];
         content.badge = [eventParams[@"badge"] integerValue];
-        content.userInfo = [MOBFJson objectFromJSONString:eventParams[@"extras"]];
+        content.userInfo = [OHLPushCJson objectFromJSONString:eventParams[@"extras"]];
         
         request.content = content;
         
@@ -570,7 +571,7 @@ extern "C" {
             && [eventParams[@"timeStamp"] respondsToSelector:@selector(doubleValue)]) {
             NSTimeInterval time = [eventParams[@"timeStamp"] doubleValue];
             OHLPushNotificationTrigger *trigger = [[OHLPushNotificationTrigger alloc] init];
-            if ([MOBFDevice versionCompare:@"10.0"] == NSOrderedAscending) {
+            if ([OHLPushCDevice versionCompare:@"10.0"] == NSOrderedAscending) {
                 NSTimeInterval targetTS = [[NSDate date] timeIntervalSince1970] * 1000 + time;
                 trigger.fireDate = [NSDate dateWithTimeIntervalSince1970:targetTS];
             } else {
@@ -593,7 +594,7 @@ extern "C" {
         NSString *typeParam = [NSString stringWithCString:type encoding:NSUTF8StringEncoding];
         NSString *languageParam = [NSString stringWithCString:language encoding:NSUTF8StringEncoding];
         
-        [MobSDK getPrivacyPolicy:typeParam language:languageParam compeletion:^(NSDictionary * _Nullable data, NSError * _Nullable error) {
+        [OHLPushC getPrivacyPolicy:typeParam language:languageParam compeletion:^(NSDictionary * _Nullable data, NSError * _Nullable error) {
             if (error == nil)
             {
                 NSMutableDictionary *resultDict = [NSMutableDictionary dictionary];
@@ -611,11 +612,11 @@ extern "C" {
                 if (data)
                 {
                     // 转成 json 字符串
-                    NSString *dataStr = [MOBFJson jsonStringFromObject:data];
+                    NSString *dataStr = [OHLPushCJson jsonStringFromObject:data];
                     [resultDict setObject:dataStr forKey:@"data"];
                 }
                 // 转成 json 字符串
-                NSString *resultStr = [MOBFJson jsonStringFromObject:resultDict];
+                NSString *resultStr = [OHLPushCJson jsonStringFromObject:resultDict];
                 UnitySendMessage([observerStr UTF8String], "_OHLPushPrivacyPolicyCallback", [resultStr UTF8String]);
             }
         }];
