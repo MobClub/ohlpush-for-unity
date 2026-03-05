@@ -2,8 +2,8 @@ package com.ohaola.sdk.unity3d.listener;
 
 import android.util.Log;
 
-import com.mob.PrivacyPolicy;
-import com.mob.tools.utils.Hashon;
+import com.ohaola.sdk.tool.wrapper.PrivacyPolicy;
+import com.ohaola.sdk.tool.wrapper.tools.utils.Hashon;
 import com.unity3d.player.UnityPlayer;
 
 import java.util.HashMap;
