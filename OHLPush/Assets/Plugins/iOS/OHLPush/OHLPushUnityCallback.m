@@ -7,7 +7,7 @@
 //
 
 #import <OHLPush/OHLPush.h>
-#import <MOBFoundation/MOBFJson.h>
+#import <OHLPushCSDK/OHLPushCJson.h>
 
 #import "OHLPushUnityCallback.h"
 
@@ -136,7 +136,7 @@
     
     if (resultDict.count)
     {
-        NSString *resultStr = [MOBFJson jsonStringFromObject:resultDict];
+        NSString *resultStr = [OHLPushCJson jsonStringFromObject:resultDict];
         UnitySendMessage([_observerStr UTF8String], "_MobPushCallback", [resultStr UTF8String]);
     }
 }
