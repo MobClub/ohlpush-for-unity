@@ -14,9 +14,9 @@ import android.graphics.Color;
 import android.os.Build;
 import android.text.TextUtils;
 
-import com.mob.MobSDK;
-import com.mob.tools.utils.Hashon;
-import com.mob.tools.utils.ResHelper;
+import com.ohaola.sdk.tool.wrapper.MobSDK;
+import com.ohaola.sdk.tool.wrapper.tools.utils.Hashon;
+import com.ohaola.sdk.tool.wrapper.tools.utils.ResHelper;
 import com.ohaola.sdk.push.OHLPushCustomNotification;
 import com.ohaola.sdk.push.OHLPushNotifyMessage;
 import com.unity3d.player.UnityPlayerActivity;
