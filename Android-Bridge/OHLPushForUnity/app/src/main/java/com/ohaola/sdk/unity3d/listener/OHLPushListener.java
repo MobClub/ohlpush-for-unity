@@ -2,7 +2,7 @@ package com.ohaola.sdk.unity3d.listener;
 
 import android.content.Context;
 
-import com.mob.tools.utils.Hashon;
+import com.ohaola.sdk.tool.wrapper.tools.utils.Hashon;
 import com.ohaola.sdk.push.OHLPushCustomMessage;
 import com.ohaola.sdk.push.OHLPushNotifyMessage;
 import com.ohaola.sdk.push.OHLPushReceiver;
